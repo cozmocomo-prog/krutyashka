@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: krutyashka
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DISABLE_TLS
+        value: "1"
+      - key: INLINE_MEDIA
+        value: "1"
+      - key: NODE_ENV
+        value: production
